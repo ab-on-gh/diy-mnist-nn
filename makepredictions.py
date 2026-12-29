@@ -12,13 +12,6 @@ test_lbl = np.float16(data['y_test'][:,0])
 
 data.close()
 
-dev_size = int(len(test_img) * 0.3)
-dev_img = test_img[:dev_size]
-dev_lbl = test_lbl[:dev_size]
-
-test_img = test_img[dev_size:]
-test_lbl = test_lbl[dev_size:]
-
 # Load the .npz file
 params = np.load('model_params.npz')
 
@@ -39,9 +32,9 @@ def forward(x): # x is some input pixel
     a_o = np.exp(z_s)/np.sum(np.exp(z_s), axis = 0) 
     return a_o
 
-rnum = random.randint(0, len(dev_img) - 1)
-img = dev_img[rnum]
-lbl = dev_lbl[rnum]
+rnum = random.randint(0, len(test_img) - 1)
+img = test_img[rnum]
+lbl = test_lbl[rnum]
 
 softpreds = forward(img)
 
