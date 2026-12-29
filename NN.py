@@ -12,13 +12,6 @@ test_lbl = np.float16(data['y_test'][:,0])
 
 data.close()
 
-dev_size = int(len(test_img) * 0.3)
-dev_img = test_img[:dev_size]
-dev_lbl = test_lbl[:dev_size]
-
-test_img = test_img[dev_size:]
-test_lbl = test_lbl[dev_size:]
-
 class NeuralNetwork:
         def __init__(self):
             # weights and biases connecting the input layer to the hidden layer
